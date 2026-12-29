@@ -5,6 +5,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.ArrayList;
 
 
 public class StarfleetManager {
@@ -15,17 +18,36 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> sortedShips = new ArrayList<>(fleet);
+		sortedShips.sort(new compByFirePowerAndCommissionYear()); // sorting the ships according to the comparator we wrote
+		return sortedShips.stream().map(Spaceship::toString).toList(); // turning the list of ships into a list of their string representations
+	}
+
+	/**
+	 * A comparator that compares two ships based on their fire power, commission year, and name
+	 */
+	public static class compByFirePowerAndCommissionYear implements Comparator<Spaceship> { 
+		public int compare(Spaceship s1, Spaceship s2) {
+			if (s1.getFirePower() != s2.getFirePower()) {
+				return Integer.compare(s2.getFirePower(), s1.getFirePower());
+			} else if (s1.getCommissionYear() != s2.getCommissionYear()) {
+				return Integer.compare(s2.getCommissionYear(), s1.getCommissionYear());
+			} else {
+				return s1.getName().compareTo(s2.getName());
+			}
+		}
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
-
+		Map <String, Integer> instanceCountMap = new HashMap<>();
+		for (Spaceship ship : fleet) { // for each ship in the fleet, we get its class name and increment the count in the map
+			String className = ship.getClass().getSimpleName();
+			instanceCountMap.put(className, instanceCountMap.getOrDefault(className, 0) + 1);
+			}
+		return instanceCountMap;
 	}
 
 
@@ -33,9 +55,11 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
-
+		int totalCost = 0;
+		for (Spaceship ship : fleet) {
+			totalCost += ship.getAnnualMaintenanceCost();
+		}
+		return totalCost;
 	}
 
 
@@ -43,9 +67,16 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
-
+		Set<String> weaponNames = new java.util.HashSet<>();
+		for (Spaceship ship : fleet) {
+			if (ship instanceof myAbstractBattleShip) { // if the ship is a battleship, we  get its weapons and add their names to the set
+				myAbstractBattleShip battleShip = (myAbstractBattleShip) ship;
+				for (Weapon weapon : battleShip.getWeapons()) {
+					weaponNames.add(weapon.getName());
+				}
+			}
+		}
+		return weaponNames;
 	}
 
 	/*
@@ -84,9 +115,22 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		Map<Officer, Spaceship> highestRankingOfficersMap = new HashMap<>();
+		for (Spaceship ship : fleet) { // for each ship in the fleet, we find the highest ranking officer and add it to the map
+			Officer highestRankingOfficer = null;
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer officer = (Officer) crewMember;
+					if (highestRankingOfficer == null || officer.getRank().ordinal() > highestRankingOfficer.getRank().ordinal()) {
+						highestRankingOfficer = officer;
+					}
+				}
+			}
+			if (highestRankingOfficer != null) {
+				highestRankingOfficersMap.put(highestRankingOfficer, ship);
+			}
+		}
+		return highestRankingOfficersMap;
 	}
 
 	/*
@@ -96,8 +140,24 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> rankCountMap = new HashMap<>();
+		for (Spaceship ship : fleet) { // first we add all the ranks of officers in the fleet to the map, counting their occurrences
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					OfficerRank rank = ((Officer) crewMember).getRank();
+					rankCountMap.put(rank, rankCountMap.getOrDefault(rank, 0) + 1);
+				}
+			}
+		}
+		List<Map.Entry<OfficerRank, Integer>> sortedEntries = new ArrayList<>(rankCountMap.entrySet());
+		sortedEntries.sort((e1, e2) -> {
+			int countComparison = e1.getValue().compareTo(e2.getValue());
+			if (countComparison != 0) {
+				return countComparison;
+			}
+			return e1.getKey().compareTo(e2.getKey());
+		}); // sorting the entries based on the number of occurrences and then by rank
+		return sortedEntries;
 	}
 
 }

@@ -11,7 +11,7 @@ import java.util.Set;
  * the class inherits from another class after your changes.
  */
 public class Fighter extends myAbstractBattleShip {
-	static final int BASE_MAINTENANCE_COST = 3000; // The base annual maintenance cost of a transport ship
+	static final int BASE_MAINTENANCE_COST = 2500; // The base annual maintenance cost of a transport ship
 
 	// You may change the type of the parameter crewMembers to Set<? extends CrewMember>
 	public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
@@ -20,6 +20,10 @@ public class Fighter extends myAbstractBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return BASE_MAINTENANCE_COST + 1000*((int) getMaximalSpeed());
+		int weaponPrice = 0;
+		for (Weapon weapon : weapons) {
+			weaponPrice += weapon.getAnnualMaintenanceCost();
+		}
+		return BASE_MAINTENANCE_COST + weaponPrice + (int)(1000*getMaximalSpeed());
 	}
 }

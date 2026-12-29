@@ -1,15 +1,16 @@
 package il.ac.tau.cs.software1.starfleet.model;
+import java.util.List;
 import java.util.Set;
 
-public abstract class myBattleShip extends myAbstractSpaceship {
-    protected Set<Weapon> weapons;
+public abstract class myAbstractBattleShip extends myAbstractSpaceship {
+    protected List<Weapon> weapons;
 
-    public myBattleShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, Set<Weapon> weapons) {
+    public myAbstractBattleShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
         super(name, commissionYear, maximalSpeed, crewMembers);
         this.weapons = weapons;
     }
 
-    public Set<Weapon> getWeapons() {
+    public List<Weapon> getWeapons() {
         return weapons;
     }
 
@@ -22,4 +23,8 @@ public abstract class myBattleShip extends myAbstractSpaceship {
         return totalFirePower;
     }
     
+    @Override
+    public String toString() {
+        return super.toString() + "\n\tWeaponArray=" + weapons.toString();
+    }
 }

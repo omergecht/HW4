@@ -10,57 +10,32 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class Bomber implements Spaceship {
+public class Bomber extends myAbstractBattleShip {
+	protected int numberOfTechnicians;
+	static final int BASE_MAINTENANCE_COST = 5000; // The base annual maintenance cost of a transport ship
 
 	public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons, int numberOfTechnicians) {
-		// TODO (Question 2): implement
-	}
-
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
+		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+		this.numberOfTechnicians = numberOfTechnicians;
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
+		int weaponPrice = 0;
+		for (Weapon weapon : weapons) {
+			weaponPrice += weapon.getAnnualMaintenanceCost();
+		}
+		weaponPrice = weaponPrice * (10 - numberOfTechnicians) / 10;
+		return BASE_MAINTENANCE_COST + weaponPrice;
 	}
 
 	// The number of technicians on the ship (between 0 and 5)
 	public int getNumberOfTechnicians() {
-		// TODO (Question 2): implement
-		return 0;
+		return numberOfTechnicians;
 	}
+
+	@Override
+    public String toString() {
+        return super.toString() + "\n\tNumberOfTechnicians=" + numberOfTechnicians;
+    }
 }

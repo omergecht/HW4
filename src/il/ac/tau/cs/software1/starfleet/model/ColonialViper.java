@@ -13,7 +13,6 @@ import java.util.Set;
 public class ColonialViper extends myAbstractBattleShip {
 	static final int BASE_MAINTENANCE_COST = 4000; // The base annual maintenance cost of a transport ship
 
-
 	public ColonialViper(String name, int commissionYear, float maximalSpeed, Set<CrewWoman> crewMembers,
 			List<Weapon> weapons) {
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
@@ -25,6 +24,6 @@ public class ColonialViper extends myAbstractBattleShip {
 		for (Weapon weapon : weapons) {
 			weaponPrice += weapon.getAnnualMaintenanceCost();
 		}
-		return BASE_MAINTENANCE_COST + weaponPrice + 500*((int) getMaximalSpeed()) + 500*crewMembers.size();
+		return BASE_MAINTENANCE_COST + weaponPrice + (int)(500*getMaximalSpeed()) + 500*crewMembers.size();
 	}
 }

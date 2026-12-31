@@ -17,7 +17,7 @@ public class B2 extends A2 {
 
     @Override
     public String foo(String str) {
-        return str.substring(0, (int)str.length()/num);
+        return str.substring(0, (int)str.length()/(num + 1));
     }
 	
 }

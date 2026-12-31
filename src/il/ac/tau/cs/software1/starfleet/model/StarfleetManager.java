@@ -71,7 +71,7 @@ public class StarfleetManager {
 		for (Spaceship ship : fleet) {
 			if (ship instanceof myAbstractBattleShip) { // if the ship is a battleship, we  get its weapons and add their names to the set
 				myAbstractBattleShip battleShip = (myAbstractBattleShip) ship;
-				for (Weapon weapon : battleShip.getWeapons()) {
+				for (Weapon weapon : battleShip.getWeapon()) {
 					weaponNames.add(weapon.getName());
 				}
 			}

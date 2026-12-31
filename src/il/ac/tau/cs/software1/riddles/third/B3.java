@@ -7,7 +7,11 @@ public class B3 extends A3 {
 
     @Override
     public void foo(String str) throws Exception {
-        throw this;
+        throw new B3(str);
     }
-	
+
+    @Override
+    public String getMessage() {
+        return s;
+    }
 }

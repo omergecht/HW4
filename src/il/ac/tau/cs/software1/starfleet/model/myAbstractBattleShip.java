@@ -10,7 +10,7 @@ public abstract class myAbstractBattleShip extends myAbstractSpaceship {
         this.weapons = weapons;
     }
 
-    public List<Weapon> getWeapons() {
+    public List<Weapon> getWeapon() {
         return weapons;
     }
 

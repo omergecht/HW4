@@ -41,7 +41,7 @@ public class StarfleetController {
 		}
 		for (Spaceship ship : fleet.getShips()) { // check if a ship with the same name already exists
 			if (ship.getName().equals(form.name)) {
-				view.showError("A ship with this name already exists");
+				view.showError("fleet already has a ship named " + form.name);
 			}
 		}
 		Spaceship ship = ShipFactory.create(form); // create a new ship from the form and add it to the fleet

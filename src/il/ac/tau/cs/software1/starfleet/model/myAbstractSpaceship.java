@@ -54,7 +54,7 @@ public abstract class myAbstractSpaceship implements Spaceship {
     }
 
     public String toString() {
-        return this.getClass().getSimpleName() + "\n\tName=" + name + "\n\tCommission Year=" + commissionYear + "\n\tMaximal Speed=" + maximalSpeed
-         + "\n\tFire Power=" + getFirePower() + "\n\tCrew Members=" + crewMembers.size();
+        return this.getClass().getSimpleName() + "\n\tName=" + name + "\n\tCommissionYear=" + commissionYear + "\n\tMaximalSpeed=" + maximalSpeed
+         + "\n\tFirePower=" + getFirePower() + "\n\tCrewMembers=" + crewMembers.size() + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
     }
 }

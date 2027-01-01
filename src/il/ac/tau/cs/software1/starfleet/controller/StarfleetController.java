@@ -4,6 +4,8 @@ import il.ac.tau.cs.software1.starfleet.StarfleetReport;
 import il.ac.tau.cs.software1.starfleet.model.*;
 import il.ac.tau.cs.software1.starfleet.view.*;
 
+import java.util.List;
+
 /*
  * The controller of Starfleet Command: it connects the model (a Fleet) with the view.
  *
@@ -28,10 +30,11 @@ public class StarfleetController {
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
 	public void refresh() {
-		view.showShips(fleet.getShips());
-		view.showStatus("Ships: " + fleet.getShips().size() + " | Crew members: " + 
-		StarfleetManager.getTotalNumberOfFleetCrewMembers(fleet.getShips()) + " | Annual maintenance cost: " 
-		+ StarfleetManager.getTotalMaintenanceCost(fleet.getShips()));
+		List<Spaceship> ships = fleet.getShips();
+		view.showShips(ships);
+		view.showStatus("Ships: " + ships.size() + " | Crew members: " + 
+		StarfleetManager.getTotalNumberOfFleetCrewMembers(ships) + " | Annual maintenance cost: " 
+		+ StarfleetManager.getTotalMaintenanceCost(ships));
 	}
 
 	// The user filled the "Commission Ship" form
@@ -40,14 +43,10 @@ public class StarfleetController {
 			view.showError("A ship must have a name");
 			return;
 		}
-		for (Spaceship ship : fleet.getShips()) { // check if a ship with the same name already exists
-			if (ship.getName().equals(form.name)) {
-				view.showError("The fleet already has a ship named " + form.name);
-				return;
-			}
+		Spaceship ship = ShipFactory.create(form); // create a new ship from the form and try to add it to the fleet
+		if (!fleet.add(ship)){ // try to add the ship. if the ship was not added, it means that there is already a ship with this name
+			view.showError("The fleet already has a ship named " + form.name);
 		}
-		Spaceship ship = ShipFactory.create(form); // create a new ship from the form and add it to the fleet
-		fleet.add(ship);
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)

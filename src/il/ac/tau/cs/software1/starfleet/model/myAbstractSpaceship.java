@@ -43,7 +43,7 @@ public abstract class myAbstractSpaceship implements Spaceship {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (!(obj instanceof Spaceship)) return false;
         myAbstractSpaceship that = (myAbstractSpaceship) obj;
         return name.equals(that.name);
     }

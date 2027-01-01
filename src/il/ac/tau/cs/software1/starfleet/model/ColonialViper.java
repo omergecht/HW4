@@ -20,10 +20,6 @@ public class ColonialViper extends myAbstractBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		int weaponPrice = 0;
-		for (Weapon weapon : weapons) {
-			weaponPrice += weapon.getAnnualMaintenanceCost();
-		}
-		return BASE_MAINTENANCE_COST + weaponPrice + (int)(500*getMaximalSpeed()) + 500*crewMembers.size();
+		return BASE_MAINTENANCE_COST + getWeaponsMaintenanceCost() + (int)(500*getMaximalSpeed()) + 500*crewMembers.size();
 	}
 }

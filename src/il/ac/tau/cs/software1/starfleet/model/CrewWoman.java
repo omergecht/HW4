@@ -12,7 +12,4 @@ public class CrewWoman extends myAbstractCrewMember {
 	public CrewWoman(int age, int yearsInService, String name){
 		super(name, age, yearsInService);
 	}
-
-	// TODO (Question 1): crew members also need equals and hashCode.
-	// Decide in which class they should be written.
 }

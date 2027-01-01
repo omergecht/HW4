@@ -16,11 +16,15 @@ public abstract class myAbstractBattleShip extends myAbstractSpaceship {
 
     @Override
     public int getFirePower() {
-        int totalFirePower = BASE_FIRE_POWER;
+        return BASE_FIRE_POWER + getWeaponsMaintenanceCost();
+    }
+
+    protected int getWeaponsMaintenanceCost() { // helper method to calculate the total maintenance cost of all weapons
+        int totalMaintenanceCost = 0;
         for (Weapon weapon : weapons) {
-            totalFirePower += weapon.getFirePower();
+            totalMaintenanceCost += weapon.getAnnualMaintenanceCost();
         }
-        return totalFirePower;
+        return totalMaintenanceCost;
     }
     
     @Override

@@ -2,12 +2,14 @@ package il.ac.tau.cs.software1.starfleet.model;
 
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.ArrayList;
+import java.util.HashSet;
 
 
 public class StarfleetManager {
@@ -19,7 +21,7 @@ public class StarfleetManager {
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
 		List<Spaceship> sortedShips = new ArrayList<>(fleet);
-		sortedShips.sort(new compByFirePowerAndCommissionYear()); // sorting the ships according to the comparator we wrote
+		Collections.sort(sortedShips, new compByFirePowerAndCommissionYear()); // sorting the ships according to the comparator we wrote
 		return sortedShips.stream().map(Spaceship::toString).toList(); // turning the list of ships into a list of their string representations
 	}
 
@@ -28,12 +30,12 @@ public class StarfleetManager {
 	 */
 	public static class compByFirePowerAndCommissionYear implements Comparator<Spaceship> { 
 		public int compare(Spaceship s1, Spaceship s2) {
-			if (s1.getFirePower() != s2.getFirePower()) {
+			if (s1.getFirePower() != s2.getFirePower()) { // compare by fire power and commision year in descending order
 				return Integer.compare(s2.getFirePower(), s1.getFirePower());
 			} else if (s1.getCommissionYear() != s2.getCommissionYear()) {
 				return Integer.compare(s2.getCommissionYear(), s1.getCommissionYear());
 			} else {
-				return s1.getName().compareTo(s2.getName());
+				return s1.getName().compareTo(s2.getName()); // compare by name in ascending order
 			}
 		}
 	}
@@ -67,9 +69,9 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		Set<String> weaponNames = new java.util.HashSet<>();
+		Set<String> weaponNames = new HashSet<>();
 		for (Spaceship ship : fleet) {
-			if (ship instanceof myAbstractBattleShip) { // if the ship is a battleship, we  get its weapons and add their names to the set
+			if (ship instanceof myAbstractBattleShip) { // if the ship is a battleship, we get its weapons and add their names to the set
 				myAbstractBattleShip battleShip = (myAbstractBattleShip) ship;
 				for (Weapon weapon : battleShip.getWeapon()) {
 					weaponNames.add(weapon.getName());
@@ -116,12 +118,12 @@ public class StarfleetManager {
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
 		Map<Officer, Spaceship> highestRankingOfficersMap = new HashMap<>();
-		for (Spaceship ship : fleet) { // for each ship in the fleet, we find the highest ranking officer and add it to the map
+		for (Spaceship ship : fleet) { // for each ship in the fleet, we find the highest ranking officer, if it exists, and add it to the map
 			Officer highestRankingOfficer = null;
 			for (CrewMember crewMember : ship.getCrewMembers()) {
 				if (crewMember instanceof Officer) {
 					Officer officer = (Officer) crewMember;
-					if (highestRankingOfficer == null || officer.getRank().ordinal() > highestRankingOfficer.getRank().ordinal()) {
+					if (highestRankingOfficer == null || officer.getRank().compareTo(highestRankingOfficer.getRank()) > 0) {
 						highestRankingOfficer = officer;
 					}
 				}
@@ -151,12 +153,12 @@ public class StarfleetManager {
 		}
 		List<Map.Entry<OfficerRank, Integer>> sortedEntries = new ArrayList<>(rankCountMap.entrySet());
 		sortedEntries.sort((e1, e2) -> {
-			int countComparison = e1.getValue().compareTo(e2.getValue());
+			int countComparison = e1.getValue().compareTo(e2.getValue()); // first try to sort by the number of occurrences
 			if (countComparison != 0) {
 				return countComparison;
 			}
-			return e1.getKey().compareTo(e2.getKey());
-		}); // sorting the entries based on the number of occurrences and then by rank
+			return e1.getKey().compareTo(e2.getKey()); // if the number of occurrences is the same, sort by rank
+		}); 
 		return sortedEntries;
 	}
 

@@ -21,11 +21,7 @@ public class Bomber extends myAbstractBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		int weaponPrice = 0;
-		for (Weapon weapon : weapons) {
-			weaponPrice += weapon.getAnnualMaintenanceCost();
-		}
-		weaponPrice = weaponPrice * (10 - numberOfTechnicians) / 10;
+		int weaponPrice = getWeaponsMaintenanceCost() * (10 - numberOfTechnicians) / 10;
 		return BASE_MAINTENANCE_COST + weaponPrice;
 	}
 

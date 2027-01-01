@@ -28,7 +28,7 @@ public abstract class myAbstractCrewMember implements CrewMember {
 
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (!(obj instanceof CrewMember)) return false;
         myAbstractCrewMember that = (myAbstractCrewMember) obj;
         return name.equals(that.name);
     }

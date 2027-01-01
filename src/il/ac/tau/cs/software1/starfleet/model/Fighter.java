@@ -20,10 +20,6 @@ public class Fighter extends myAbstractBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		int weaponPrice = 0;
-		for (Weapon weapon : weapons) {
-			weaponPrice += weapon.getAnnualMaintenanceCost();
-		}
-		return BASE_MAINTENANCE_COST + weaponPrice + (int)(1000*getMaximalSpeed());
+		return BASE_MAINTENANCE_COST + getWeaponsMaintenanceCost() + (int)(1000*getMaximalSpeed());
 	}
 }

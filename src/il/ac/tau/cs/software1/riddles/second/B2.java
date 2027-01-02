@@ -1,7 +1,7 @@
 package il.ac.tau.cs.software1.riddles.second;
 
 public class B2 extends A2 {
-    int num;
+    private int num;
 
     public B2() {
         this.num = 0;
@@ -17,7 +17,7 @@ public class B2 extends A2 {
 
     @Override
     public String foo(String str) {
-        return str.substring(0, (int)str.length()/(num + 1));
+        return str.substring(0, str.length()/(num + 1));
     }
 	
 }
